@@ -132,7 +132,7 @@ CREATE TABLE `ApplicationActions` (
   KEY `IX_ApplicationActions_Order` (`Order`),
   CONSTRAINT `FK_ApplicationActions_Applications_ApplicationId` FOREIGN KEY (`ApplicationId`) REFERENCES `Applications` (`Id`) ON DELETE CASCADE,
   CONSTRAINT `FK_ApplicationActions_CommandTemplates_CommandTemplateId` FOREIGN KEY (`CommandTemplateId`) REFERENCES `CommandTemplates` (`Id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ApplicationApiCalls`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -202,7 +202,7 @@ CREATE TABLE `ApplicationApiQueryParams` (
   KEY `IX_ApplicationApiQueryParams_ApplicationApiId` (`ApplicationApiId`),
   CONSTRAINT `FK_ApplicationApiQueryParams_ApplicationVersionApis_Application~` FOREIGN KEY (`ApplicationApiId`) REFERENCES `ApplicationVersionApis` (`Id`) ON DELETE RESTRICT,
   CONSTRAINT `CK_ApplicationApiQueryParams_ParamType` CHECK ((`ParamType` in (_utf8mb4'Int',_utf8mb4'String',_utf8mb4'Bool',_utf8mb4'DateTime',_utf8mb4'Double',_utf8mb4'Decimal')))
-) ENGINE=InnoDB AUTO_INCREMENT=1284 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=1285 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ApplicationEnvironments`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -252,7 +252,7 @@ CREATE TABLE `Applications` (
   UNIQUE KEY `IX_Applications_Name` (`Name`),
   KEY `IX_Applications_Type` (`Type`),
   CONSTRAINT `FK_Applications_ApplicationTypes_Type` FOREIGN KEY (`Type`) REFERENCES `ApplicationTypes` (`Name`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=269 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=271 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ApplicationTypes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -287,7 +287,7 @@ CREATE TABLE `ApplicationVersionApis` (
   KEY `IX_ApplicationVersionApis_ApplicationVersionId` (`ApplicationVersionId`),
   CONSTRAINT `FK_ApplicationVersionApis_ApplicationVersions_ApplicationVersio~` FOREIGN KEY (`ApplicationVersionId`) REFERENCES `ApplicationVersions` (`Id`) ON DELETE RESTRICT,
   CONSTRAINT `CK_ApplicationVersionApis_RequestTypeEnum` CHECK ((`RequestTypeEnum` in (_utf8mb4'GET',_utf8mb4'POST',_utf8mb4'PUT',_utf8mb4'PATCH',_utf8mb4'DELETE')))
-) ENGINE=InnoDB AUTO_INCREMENT=2198 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2199 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ApplicationVersions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -302,7 +302,7 @@ CREATE TABLE `ApplicationVersions` (
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_ApplicationVersions_ApplicationId_VersionNumber` (`ApplicationId`,`VersionNumber`),
   CONSTRAINT `FK_ApplicationVersions_Applications_ApplicationId` FOREIGN KEY (`ApplicationId`) REFERENCES `Applications` (`Id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=262 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=263 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `AuditEvents`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -335,7 +335,7 @@ CREATE TABLE `AuditEvents` (
   CONSTRAINT `CK_AuditEvents_Hash` CHECK (((`Hash` is null) or (char_length(`Hash`) = 64))),
   CONSTRAINT `CK_AuditEvents_Kind` CHECK ((`Kind` in (_utf8mb4'McpToolCall',_utf8mb4'TunnelStart',_utf8mb4'TunnelStop',_utf8mb4'TunnelError',_utf8mb4'ClientCheck',_utf8mb4'CredentialDownload',_utf8mb4'FileTransfer',_utf8mb4'AdminChange'))),
   CONSTRAINT `CK_AuditEvents_Outcome` CHECK ((`Outcome` in (_utf8mb4'Ok',_utf8mb4'Error',_utf8mb4'Denied')))
-) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=293 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `CertificateDeployments`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -412,7 +412,7 @@ CREATE TABLE `CertificateKeys` (
   KEY `IX_CertificateKeys_RetainUntil` (`RetainUntil`),
   CONSTRAINT `FK_CertificateKeys_Certificates_CertificateId` FOREIGN KEY (`CertificateId`) REFERENCES `Certificates` (`Id`) ON DELETE CASCADE,
   CONSTRAINT `FK_CertificateKeys_CertificateVersions_CertificateVersionId` FOREIGN KEY (`CertificateVersionId`) REFERENCES `CertificateVersions` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `Certificates`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -443,7 +443,7 @@ CREATE TABLE `Certificates` (
   KEY `IX_Certificates_Thumbprint` (`Thumbprint`),
   CONSTRAINT `CK_Certificates_Source` CHECK ((`Source` in (_utf8mb4'Discovered',_utf8mb4'Imported',_utf8mb4'Acme',_utf8mb4'Generated'))),
   CONSTRAINT `CK_Certificates_Status` CHECK ((`Status` in (_utf8mb4'Valid',_utf8mb4'Expiring',_utf8mb4'Expired',_utf8mb4'Unknown')))
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `CertificateTargets`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -496,7 +496,7 @@ CREATE TABLE `CertificateTargets` (
   CONSTRAINT `CK_CertificateTargets_CheckStatus` CHECK ((`CheckStatus` in (_utf8mb4'Ok',_utf8mb4'Expiring',_utf8mb4'Expired',_utf8mb4'Untrusted',_utf8mb4'HostnameMismatch',_utf8mb4'Unreachable',_utf8mb4'NoCertificate',_utf8mb4'Unknown'))),
   CONSTRAINT `CK_CertificateTargets_MatchStatus` CHECK ((`MatchStatus` in (_utf8mb4'Managed',_utf8mb4'Unmanaged',_utf8mb4'Mismatch',_utf8mb4'Unknown'))),
   CONSTRAINT `CK_CertificateTargets_Source` CHECK ((`Source` in (_utf8mb4'ProxyRoute',_utf8mb4'ApplicationEnvironment',_utf8mb4'HaproxyRoute',_utf8mb4'Manual')))
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `CertificateVersions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -518,7 +518,7 @@ CREATE TABLE `CertificateVersions` (
   UNIQUE KEY `IX_CertificateVersions_CertificateId_Thumbprint` (`CertificateId`,`Thumbprint`),
   CONSTRAINT `FK_CertificateVersions_Certificates_CertificateId` FOREIGN KEY (`CertificateId`) REFERENCES `Certificates` (`Id`) ON DELETE CASCADE,
   CONSTRAINT `CK_CertificateVersions_Source` CHECK ((`Source` in (_utf8mb4'Discovered',_utf8mb4'Imported',_utf8mb4'Acme',_utf8mb4'Generated')))
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ClientEvents`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -569,7 +569,7 @@ CREATE TABLE `CommandExecutions` (
   KEY `IX_CommandExecutions_ServerId` (`ServerId`),
   KEY `IX_CommandExecutions_StartedAt` (`StartedAt`),
   CONSTRAINT `CK_CommandExecutions_Kind` CHECK ((`Kind` in (_utf8mb4'Action',_utf8mb4'Reachability',_utf8mb4'Console',_utf8mb4'Query')))
-) ENGINE=InnoDB AUTO_INCREMENT=288 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=433 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `CommandTemplates`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -663,7 +663,7 @@ CREATE TABLE `DiagramNodes` (
   UNIQUE KEY `IX_DiagramNodes_DiagramId_NodeType_EntityId_EntityKey` (`DiagramId`,`NodeType`,`EntityId`,`EntityKey`),
   CONSTRAINT `FK_DiagramNodes_Diagrams_DiagramId` FOREIGN KEY (`DiagramId`) REFERENCES `Diagrams` (`Id`) ON DELETE CASCADE,
   CONSTRAINT `CK_DiagramNodes_NodeType` CHECK ((`NodeType` in (_utf8mb4'Provider',_utf8mb4'ProviderEnvironment',_utf8mb4'Server',_utf8mb4'ServerApplication',_utf8mb4'VirtualHost')))
-) ENGINE=InnoDB AUTO_INCREMENT=15182 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15185 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `Diagrams`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -731,7 +731,7 @@ CREATE TABLE `EnvironmentDefinitions` (
   `Version` int NOT NULL,
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_EnvironmentDefinitions_Name` (`Name`)
-) ENGINE=InnoDB AUTO_INCREMENT=91 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=92 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `Groups`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -853,7 +853,7 @@ CREATE TABLE `HaproxyInstances` (
   CONSTRAINT `CK_HaproxyInstances_DiscoveryStatus` CHECK ((`DiscoveryStatus` in (_utf8mb4'Found',_utf8mb4'Inactive',_utf8mb4'CredentialsRequired',_utf8mb4'Unreachable',_utf8mb4'Ready'))),
   CONSTRAINT `CK_HaproxyInstances_MonitoringChoice` CHECK ((`MonitoringChoice` in (_utf8mb4'Undecided',_utf8mb4'Enabled',_utf8mb4'Disabled'))),
   CONSTRAINT `CK_HaproxyInstances_Transport` CHECK ((`Transport` in (_utf8mb4'Direct',_utf8mb4'SshForward',_utf8mb4'DesktopRelay')))
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `HaproxyMetricSamples`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -917,7 +917,7 @@ CREATE TABLE `HaproxyMetricSamples` (
   UNIQUE KEY `IX_HaproxyMetricSamples_HaproxyInstanceId_ResolutionMinutes_Buc~` (`HaproxyInstanceId`,`ResolutionMinutes`,`Bucket`,`Kind`,`Proxy`,`Server`),
   KEY `IX_HaproxyMetricSamples_HaproxyInstanceId_Bucket` (`HaproxyInstanceId`,`Bucket`),
   CONSTRAINT `FK_HaproxyMetricSamples_HaproxyInstances_HaproxyInstanceId` FOREIGN KEY (`HaproxyInstanceId`) REFERENCES `HaproxyInstances` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=25030 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=286168 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `HaproxyProcessMetricSamples`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -951,7 +951,7 @@ CREATE TABLE `HaproxyProcessMetricSamples` (
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_HaproxyProcessMetricSamples_HaproxyInstanceId_ResolutionMinu~` (`HaproxyInstanceId`,`ResolutionMinutes`,`Bucket`),
   CONSTRAINT `FK_HaproxyProcessMetricSamples_HaproxyInstances_HaproxyInstance~` FOREIGN KEY (`HaproxyInstanceId`) REFERENCES `HaproxyInstances` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=244 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5819 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `HaproxyProtocolMetricSamples`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1016,7 +1016,7 @@ CREATE TABLE `HaproxyRouteSnapshots` (
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_HaproxyRouteSnapshots_HaproxyInstanceId_Frontend_Host_Path_B~` (`HaproxyInstanceId`,`Frontend`,`Host`,`Path`,`Backend`),
   CONSTRAINT `FK_HaproxyRouteSnapshots_HaproxyInstances_HaproxyInstanceId` FOREIGN KEY (`HaproxyInstanceId`) REFERENCES `HaproxyInstances` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9051 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=98123 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `HaproxyServerSnapshots`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1034,10 +1034,14 @@ CREATE TABLE `HaproxyServerSnapshots` (
   `CreatedAt` datetime(6) NOT NULL,
   `UpdatedAt` datetime(6) NOT NULL,
   `Version` int NOT NULL,
+  `Backup` tinyint(1) NOT NULL DEFAULT '0',
+  `Check` varchar(50) DEFAULT NULL,
+  `Configured` tinyint(1) NOT NULL DEFAULT '1',
+  `Runtime` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_HaproxyServerSnapshots_HaproxyInstanceId_Backend_Server` (`HaproxyInstanceId`,`Backend`,`Server`),
   CONSTRAINT `FK_HaproxyServerSnapshots_HaproxyInstances_HaproxyInstanceId` FOREIGN KEY (`HaproxyInstanceId`) REFERENCES `HaproxyInstances` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=10671 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=115208 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `McpAgentPermissions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1174,7 +1178,7 @@ CREATE TABLE `Projects` (
   `Version` int NOT NULL,
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_Projects_Name` (`Name`)
-) ENGINE=InnoDB AUTO_INCREMENT=99 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ProviderEnvironmentGroupRoles`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1211,7 +1215,7 @@ CREATE TABLE `ProviderEnvironments` (
   KEY `IX_ProviderEnvironments_EnvironmentDefinitionId` (`EnvironmentDefinitionId`),
   CONSTRAINT `FK_ProviderEnvironments_EnvironmentDefinitions_EnvironmentDefin~` FOREIGN KEY (`EnvironmentDefinitionId`) REFERENCES `EnvironmentDefinitions` (`Id`) ON DELETE RESTRICT,
   CONSTRAINT `FK_ProviderEnvironments_Providers_ProviderId` FOREIGN KEY (`ProviderId`) REFERENCES `Providers` (`Id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=114 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=115 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `Providers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1224,7 +1228,7 @@ CREATE TABLE `Providers` (
   `Version` int NOT NULL,
   PRIMARY KEY (`Id`),
   UNIQUE KEY `IX_Providers_Name` (`Name`)
-) ENGINE=InnoDB AUTO_INCREMENT=215 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=216 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ProxyConnections`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1314,6 +1318,27 @@ CREATE TABLE `RoleUser` (
   CONSTRAINT `FK_RoleUser_Roles_RolesId` FOREIGN KEY (`RolesId`) REFERENCES `Roles` (`Id`) ON DELETE CASCADE,
   CONSTRAINT `FK_RoleUser_Users_UsersId` FOREIGN KEY (`UsersId`) REFERENCES `Users` (`Id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `ServerActions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ServerActions` (
+  `Id` int NOT NULL AUTO_INCREMENT,
+  `Label` varchar(100) NOT NULL,
+  `Order` int NOT NULL,
+  `CommandTemplateId` int DEFAULT NULL,
+  `CustomScript` longtext,
+  `ParameterValuesJson` json NOT NULL,
+  `RequiresConfirmation` tinyint(1) NOT NULL,
+  `RequiresSudo` tinyint(1) NOT NULL,
+  `CreatedAt` datetime(6) NOT NULL,
+  `UpdatedAt` datetime(6) NOT NULL,
+  `Version` int NOT NULL,
+  PRIMARY KEY (`Id`),
+  KEY `IX_ServerActions_CommandTemplateId` (`CommandTemplateId`),
+  KEY `IX_ServerActions_Order` (`Order`),
+  CONSTRAINT `FK_ServerActions_CommandTemplates_CommandTemplateId` FOREIGN KEY (`CommandTemplateId`) REFERENCES `CommandTemplates` (`Id`) ON DELETE RESTRICT
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ServerApplicationDependencies`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1415,7 +1440,7 @@ CREATE TABLE `ServerMetricSamples` (
   UNIQUE KEY `IX_ServerMetricSamples_ServerId_ResolutionMinutes_Bucket` (`ServerId`,`ResolutionMinutes`,`Bucket`),
   KEY `IX_ServerMetricSamples_ResolutionMinutes_Bucket` (`ResolutionMinutes`,`Bucket`),
   CONSTRAINT `FK_ServerMetricSamples_Servers_ServerId` FOREIGN KEY (`ServerId`) REFERENCES `Servers` (`Id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5315 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=86438 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `Servers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1462,7 +1487,7 @@ CREATE TABLE `Servers` (
   CONSTRAINT `FK_Servers_ServerCredentials_FileTransferCredentialId` FOREIGN KEY (`FileTransferCredentialId`) REFERENCES `ServerCredentials` (`Id`) ON DELETE RESTRICT,
   CONSTRAINT `FK_Servers_Servers_JumpServerId` FOREIGN KEY (`JumpServerId`) REFERENCES `Servers` (`Id`) ON DELETE RESTRICT,
   CONSTRAINT `CK_Servers_FileTransferProtocol` CHECK (((`FileTransferProtocol` is null) or (`FileTransferProtocol` in (_utf8mb4'Sftp',_utf8mb4'Ftp',_utf8mb4'Ftps'))))
-) ENGINE=InnoDB AUTO_INCREMENT=190 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=193 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `ServerUpdatePolicies`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -1600,6 +1625,6 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `__EFMigrationsHistory` WRITE;
 /*!40000 ALTER TABLE `__EFMigrationsHistory` DISABLE KEYS */;
-REPLACE INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`) VALUES ('20261025215632_InitialIdentity','10.0.12'),('20261025223138_Inventory','10.0.12'),('20261025230904_TopologyAndDiagrams','10.0.12'),('20261025232519_RemoteManagement','10.0.12'),('20261026222721_SharedSessions','10.0.12'),('20261027181558_AddServerJumpHost','10.0.12'),('20261028143828_ApplicationHostnameAndApiKeys','10.0.12'),('20261028150357_ApplicationIgnoreSslErrors','10.0.12'),('20261028160404_ApplicationEnvironmentsAndApiCalls','10.0.12'),('20261028163304_ApplicationApiCallBinary','10.0.12'),('20261029085250_ApplicationIsFrontend','10.0.12'),('20261029105835_Translations','10.0.12'),('20261029145806_ApplicationTypes','10.0.12'),('20261029163319_InventoryDetails','10.0.12'),('20261103112700_AddFileTransfer','10.0.12'),('20261109113804_McpFoundation','10.0.12'),('20261110090600_McpGrants','10.0.12'),('20261110220056_AddTunnelSessions','10.0.12'),('20261111085400_AddTunnelServices','10.0.12'),('20261111144424_ScrubApplicationApiCallUrls','10.0.12'),('20261111162949_ExpandAuditKinds','10.0.12'),('20261111191925_AddAuditHashChain','10.0.12'),('20261111212502_McpApprovals','10.0.12'),('20261112155150_AddDownloadTickets','10.0.12'),('20261112231450_AddUserTheme','10.0.12'),('20261113213926_AddConnectionPolicy','10.0.12'),('20261115171619_McpAgentPermissions','10.0.12'),('20261116100050_UpdateMcpAgentsMenu','10.0.12'),('20261117173509_SudoCommands','10.0.12'),('20261118092910_ClientEvents','10.0.12'),('20261118093034_ClientCheckAuditKind','10.0.12'),('20261118110802_CredentialDistribution','10.0.12'),('20261119154436_ApplicationTypeHAProxy','10.0.12'),('20261119172736_ApplicationTypesConfig','10.0.12'),('20261120130042_CommandExecutionQueryKind','10.0.12'),('20261120130200_DatabaseVendorTypes','10.0.12'),('20261120145534_ServerOsUpdates','10.0.12'),('20261125143155_HaproxyInstances','10.0.12'),('20261125145020_HaproxySnapshots','10.0.12'),('20261125150048_HaproxyMenu','10.0.12'),('20261125151951_HaproxyMetrics','10.0.12'),('20261125153518_HaproxyClusters','10.0.12'),('20261125155331_HaproxyProtocolMetrics','10.0.12'),('20261126093702_HaproxyRouteMode','10.0.12'),('20261130213658_Certificates','10.0.12'),('20261130214333_CertificatesMenu','10.0.12'),('20261130221915_CertificateKeys','10.0.12'),('20261130223316_CertificateDeployments','10.0.12'),('20261130225357_AcmeOrders','10.0.12'),('20261201002202_CertificateKeyExportTokens','10.0.12'),('20261202141622_DiagramVirtualHostsAndDependencies','10.0.12'),('20261202141638_DiagramNodesEntityKeyIndex','10.0.12'),('20261202151835_HostMetrics','10.0.12'),('20261203090714_TokensMenu','10.0.12');
+REPLACE INTO `__EFMigrationsHistory` VALUES ('20261025215632_InitialIdentity','10.0.12'),('20261025223138_Inventory','10.0.12'),('20261025230904_TopologyAndDiagrams','10.0.12'),('20261025232519_RemoteManagement','10.0.12'),('20261026222721_SharedSessions','10.0.12'),('20261027181558_AddServerJumpHost','10.0.12'),('20261028143828_ApplicationHostnameAndApiKeys','10.0.12'),('20261028150357_ApplicationIgnoreSslErrors','10.0.12'),('20261028160404_ApplicationEnvironmentsAndApiCalls','10.0.12'),('20261028163304_ApplicationApiCallBinary','10.0.12'),('20261029085250_ApplicationIsFrontend','10.0.12'),('20261029105835_Translations','10.0.12'),('20261029145806_ApplicationTypes','10.0.12'),('20261029163319_InventoryDetails','10.0.12'),('20261103112700_AddFileTransfer','10.0.12'),('20261109113804_McpFoundation','10.0.12'),('20261110090600_McpGrants','10.0.12'),('20261110220056_AddTunnelSessions','10.0.12'),('20261111085400_AddTunnelServices','10.0.12'),('20261111144424_ScrubApplicationApiCallUrls','10.0.12'),('20261111162949_ExpandAuditKinds','10.0.12'),('20261111191925_AddAuditHashChain','10.0.12'),('20261111212502_McpApprovals','10.0.12'),('20261112155150_AddDownloadTickets','10.0.12'),('20261112231450_AddUserTheme','10.0.12'),('20261113213926_AddConnectionPolicy','10.0.12'),('20261115171619_McpAgentPermissions','10.0.12'),('20261116100050_UpdateMcpAgentsMenu','10.0.12'),('20261117173509_SudoCommands','10.0.12'),('20261118092910_ClientEvents','10.0.12'),('20261118093034_ClientCheckAuditKind','10.0.12'),('20261118110802_CredentialDistribution','10.0.12'),('20261119154436_ApplicationTypeHAProxy','10.0.12'),('20261119172736_ApplicationTypesConfig','10.0.12'),('20261120130042_CommandExecutionQueryKind','10.0.12'),('20261120130200_DatabaseVendorTypes','10.0.12'),('20261120145534_ServerOsUpdates','10.0.12'),('20261125143155_HaproxyInstances','10.0.12'),('20261125145020_HaproxySnapshots','10.0.12'),('20261125150048_HaproxyMenu','10.0.12'),('20261125151951_HaproxyMetrics','10.0.12'),('20261125153518_HaproxyClusters','10.0.12'),('20261125155331_HaproxyProtocolMetrics','10.0.12'),('20261126093702_HaproxyRouteMode','10.0.12'),('20261130213658_Certificates','10.0.12'),('20261130214333_CertificatesMenu','10.0.12'),('20261130221915_CertificateKeys','10.0.12'),('20261130223316_CertificateDeployments','10.0.12'),('20261130225357_AcmeOrders','10.0.12'),('20261201002202_CertificateKeyExportTokens','10.0.12'),('20261202141622_DiagramVirtualHostsAndDependencies','10.0.12'),('20261202141638_DiagramNodesEntityKeyIndex','10.0.12'),('20261202151835_HostMetrics','10.0.12'),('20261203090714_TokensMenu','10.0.12'),('20261207150112_HaproxyServerRuntimeFlags','10.0.12'),('20261208135902_ServerActions','10.0.12');
 /*!40000 ALTER TABLE `__EFMigrationsHistory` ENABLE KEYS */;
 UNLOCK TABLES;
