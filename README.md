@@ -44,9 +44,11 @@ are built and the realm is imported.
 
 The web image bakes its version into the SPA. Published images receive the
 release tag (`APP_VERSION=v0.20.0`), while a source build without the argument
-shows `dev`. To label a local image with a version:
+shows `dev`. To label a local image with a version, build the web service from the Docker
+repository (which owns the Compose file and reads its `.env`):
 
 ```bash
+cd ../InfraOrgITDocker
 docker compose build --build-arg APP_VERSION=v0.20.0 web
 ```
 
@@ -83,8 +85,11 @@ Changes to the realm or clients on an existing volume still need `make reset`.
 ## What is included
 
 - **Web UI** on `:8443` (full stack) or `:3000` (Vite): inventory, diagrams,
-  HAProxy monitoring, SSH console, file transfer, reachability tests, credential
-  owners and desktop device enrollment, MCP agents, tunnels and audit.
+  host resource monitoring with CPU/RAM history, HAProxy monitoring,
+  configuration and clusters, certificates inventory and deployment, OS
+  lifecycle checks, read-only database queries, inventory export/import, SSH
+  console, file transfer, reachability tests, credential owners and desktop
+  device enrollment, MCP agents, tunnels and audit.
 - **API** with MCP at `/mcp`.
 - **Keycloak** on `:18081` for identity; MFA is opt-in with
   `KEYCLOAK_MFA=true`. The public desktop client can request `offline_access`;
